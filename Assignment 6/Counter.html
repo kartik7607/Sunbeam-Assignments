@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #090a0c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: rgb(240, 239, 241);
+            width: 95%;
+            max-width: 720px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 45px;
+            color: black;
+        }
+
+        #counter {
+            display: block;
+            background-color: #eeeeef;
+            padding: 25px;
+            font-size: 90px;
+            font-weight: bold;
+            border-radius: 18px;
+            margin-bottom: 35px;
+        }
+
+        button {
+            padding: 18px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        #decrement {
+            background-color: #d62820;
+        }
+
+        #increment {
+            background-color: #218838;
+        }
+
+        #reset {
+            background-color: #777777;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 27px;
+            }
+
+            button {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: white;
+    width: 95%;
+    max-width: 720px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+#counter {
+    display: block;
+    background-color: #eeeeef;
+    padding: 25px;
+    font-size: 90px;
+    font-weight: bold;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 18px 25px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#decrement {
+    background-color: #d62820;
+}
+
+#increment {
+    background-color: #218838;
+}
+
+#reset {
+    background-color: #777;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 70px;
+}
+
+.stat-card {
+    flex: 1;
+    background-color: white;
+    border: 2px solid #e0e5ed;
+    border-radius: 15px;
+    padding: 15px 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.stat-card h2 {
+    font-size: 50px;
+    margin: 0;
+}
+
+.stat-card p {
+    font-size: 16px;
+}
+
+.positive {
+    color: green;
+}
+
+.negative {
+    color: #c62828;
+}
+
+.zero {
+    color: black;
+}
+
+@media (max-width: 600px) {
+    .stats {
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        min-width: 100px;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+       <div class="container">
+
+        <h1>🧮 Counter Application</h1>
+
+        <span id="counter">0</span>
+
+        <button id="decrement">➖ Decrement</button>
+
+        <button id="increment">➕ Increment</button>
+
+        <button id="reset">🔄 Reset</button>
+
+    </div>
+
+   
+
+<div class="container">
+
+    <h1>🧮 Counter Application</h1>
+
+    <span id="counter">0</span>
+
+    <div class="buttons">
+        <button id="decrement">➖ Decrement</button>
+        <button id="increment">➕ Increment</button>
+        <button id="reset">🔄 Reset</button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2 class="positive">5</h2>
+            <p>(Positive Value)</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 class="negative">-3</h2>
+            <p>(Negative Value)</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 class="zero">0</h2>
+            <p>(Zero Value)</p>
+        </div>
+
+    </div>
+
+
+
+
+
+
+        
+
+
+<script>
+
+        function updateCounter(value) {
+            document.getElementById('counter').textContent = value;
+        }
+
+        let counterValue = 0;
+
+        document.getElementById('increment').addEventListener('click', function() {
+            counterValue++;
+            updateCounter(counterValue);
+
+        });
+
+        document.getElementById('decrement').addEventListener('click', function() {
+            counterValue--;
+            updateCounter(counterValue);
+        });
+
+
+        document.getElementById('reset').addEventListener('click', function() {
+            counterValue = 0;
+            updateCounter(counterValue);
+        });
+
+        
+
+</script>
+
+</body>
+</html>
